@@ -1,0 +1,34 @@
+#work .ledger{margin:15px 0;color:#182438;text-align:left;border-block:1px solid #cbd3db;font:14px/1.4 Arial,sans-serif}
+.ledger summary{cursor:pointer;padding:13px 0;letter-spacing:.02em}
+.ledger div{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #e7ebef}
+.ledger b{margin-left:auto;font-variant-numeric:tabular-nums}
+.ledger em{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px #20355020}
+#work .ledger small{font:12px/1.45 Arial;letter-spacing:0;text-transform:none;display:block;padding:10px 0}
+main.running #work>:not(#bench),main.running>#controls{display:none!important}
+#bench[hidden]{display:none}
+#bench{color:#17233a;padding:12px 0;text-align:left;width:100%;font:14px/1.45 Arial,sans-serif}
+#bench .serial{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#465d74}
+#work #bench h2{font:normal clamp(35px,4.4vw,70px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:14px 0}
+#bench .values{display:flex;justify-content:space-between;border-block:1px solid #ced6df;padding:18px 0;margin:20px 0 10px;gap:12px}
+#bench .values span{display:block;font:clamp(20px,2vw,30px)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+#bench .values div:last-child{text-align:right}
+#bench progress{appearance:none;border:0;display:block;width:100%;height:4px;accent-color:#17233a;background:#edf1f4}
+#bench progress::-webkit-progress-bar{background:#edf1f4}
+#bench progress::-webkit-progress-value{background:#263c54}
+#work #bench button{min-height:44px;padding:10px 16px;font:14px Arial;border:1px solid #b9c5cf;border-radius:26px;margin:10px 6px 0 0}
+#work #bench button:first-child{background:#17233a;color:white;min-width:92px}
+#bench footer{display:flex;flex-wrap:wrap;padding:0;background:none}
+#bench .next{margin:12px 0;color:#54677b}
+#work #bench .notice{font:12px/1.45 Arial;color:#566579;margin:12px 0}
+main.running #scene:before{background:radial-gradient(ellipse at 48% 44%,white 45%,#f1f4f6)}
+main.running #scene:after{border:none;border-radius:0;width:92%;height:8%;top:87%;background:radial-gradient(ellipse,#1d2b4020,transparent 66%)}
+#caption{max-width:98%;line-height:1.35}
+@media(max-width:780px){
+ main.running #scene,main.running:has(.blendNow) #scene{height:clamp(190px,36svh,390px)}
+ #work #bench h2{margin:6px 0;font-size:34px}
+ #bench{padding:0}
+ #bench .values{margin:10px 0;padding:8px 0}
+ #work #bench button{padding:9px 12px;margin:4px 5px 0 0}
+ #bench .next{margin:8px 0}
+ #caption{font-size:9px;letter-spacing:.12em}
+}

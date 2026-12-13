@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=66"><title>ISHQ — Isha · After Dark</title>
+<style>
+@font-face{font-family:Display;src:url(assets/instrument.ttf)}@font-face{font-family:Display;src:url(assets/instrument-i.ttf);font-style:italic}
+*{box-sizing:border-box}body{margin:0;background:#05050a;color:#fff6e1;font:14px Arial,sans-serif}
+a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none}button:hover,a:hover{color:#ffda95}
+main{position:relative;height:100svh;min-height:480px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#303856,#0d101e 49%,#040408 85%)}
+canvas,video,.still,.haze{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{opacity:calc(1 - var(--k,0)*.66);object-position:61% center}
+.still{object-fit:contain;padding:18svh 0;opacity:var(--k,0)}
+canvas{touch-action:pan-y;opacity:var(--k,0);cursor:grab}
+.haze{pointer-events:none;background:radial-gradient(ellipse closest-side,rgba(255,221,155,.48),transparent);opacity:var(--spark,0);mix-blend-mode:screen}
+nav,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:3}nav{top:4%}footer{bottom:4%}
+small,nav,footer,.action{font:10px Arial;letter-spacing:.18em;text-transform:uppercase}
+nav b{font:28px Display;letter-spacing:.13em}.action{padding:15px 24px;border-radius:40px;background:#fff4df;color:#14151e}.action:hover{background:#ecd1a6;color:#080a0e}
+#words,#end{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);text-align:center;pointer-events:none}
+h1{font:italic 400 clamp(108px,16vw,235px)/1 Display;letter-spacing:-.05em;margin:8px 0 24px}#words{mix-blend-mode:screen}#words small,#end small{color:#efd6ac}
+#play{pointer-events:auto;display:flex;gap:22px;align-items:center;justify-content:center;margin:28px auto 0}
+#play[hidden],footer[hidden]{display:none}#phrase{font:italic clamp(45px,6vw,103px)/1.1 Display;margin:12px 0}
+#end{top:88%;opacity:0}#end small{font-size:11px}#meter{position:absolute;bottom:0;height:2px;background:#d4b079;width:0}
+section{padding:9vw 8vw;background:#111321}h2{font:normal clamp(50px,7vw,115px)/1 Display;margin:20px 0 50px}article{display:flex;align-items:center;border-top:1px solid #ffffff26;padding:24px 0}article small{width:30%;color:#d2ae7a}article span{font:clamp(29px,4vw,65px) Display}section a{display:inline-block;margin-top:35px}
+@media(max-width:700px){nav,footer,small,#end small{font-size:9px;letter-spacing:.1em}article{display:grid;gap:12px}article small{width:auto}#end{top:83%}#play{flex-direction:column}#words{padding:0 15px}}
+</style>
+<link rel="stylesheet" href="store.css?v=59"><script src="catalog.js"></script><link rel="stylesheet" href="boutique.css?v=45"><link rel="stylesheet" href="devices.css?v=65"><body data-standalone="film"><main><video src="assets/isha-after-dark.mp4" playsinline preload="auto" poster="assets/isha-smoke.jpg"></video>
+<img class="still" src="assets/isha-luxury.webp" alt="Isha perfume"><canvas id="stage"></canvas><div class="haze"></div>
+
+<div id="words"><small id="line">Eau de parfum · After dark</small><h1>Isha</h1><div id="play"><button class="action" id="sound">Play with sound</button><button id="silent">Watch muted</button></div></div>
+<div id="end"><small>Incense &nbsp; · &nbsp; Oud &nbsp; · &nbsp; Black musk</small></div>
+<footer hidden><button id="again">↻ Replay</button><button id="mute">Mute</button><a href="#notes">Notes</a></footer><div id="meter"></div></main>
+<section id="notes"><small>Isha · Night</small><h2>What lingers<br><i>after dark.</i></h2><article><small>Opening</small><span>Incense & bergamot</span></article><article><small>Heart</small><span>Oud & sandalwood</span></article><article><small>Base</small><span>Black musk & amber</span></article><a href="index.html#collection">← Return to the five moments</a></section>
+<script src="isha-film.js"></script><script type="module" src="studio.js?night=1&v=60"></script><script src="store.js?v=65"></script></html>
