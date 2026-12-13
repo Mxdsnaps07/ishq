@@ -6,7 +6,7 @@ export function filmClock(){
   reset(){elapsed=0;last=null},
   hold(){last=null},
   tick(now){
-   if(last!==null)elapsed+=Math.max(0,Math.min(120,now-last))
+   if(last!==null)elapsed+=Math.max(0,now-last)
    last=now
    return Math.min(1,elapsed/duration)
   }
