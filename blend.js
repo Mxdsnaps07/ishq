@@ -1,10 +1,11 @@
 import {lens,trial,bubble,enableSound,hiss} from './atomiser.js?v=61'
 let audible=true
+try{audible=localStorage.getItem('ishq-score')!=='off'}catch{}
 function soundButton(host){
  const btn=document.createElement('button')
  btn.type='button';btn.className='back soundButton'
  function update(){btn.textContent=audible?'Sound on':'Sound off';btn.setAttribute('aria-pressed',String(audible))}
- update();btn.onclick=()=>{audible=!audible;enableSound(audible);update()}
+ update();btn.onclick=()=>{audible=!audible;try{localStorage.setItem("ishq-score",audible?"on":"off")}catch{}enableSound(audible);update()}
  host.append(btn)
 }
 import {water,fluidMesh} from './liquid.js?v=60'

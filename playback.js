@@ -18,11 +18,13 @@ export function presentation(hero,reduced){
  const play=hero.querySelector('.hint'),rail=hero.querySelector('#rail'),copy=hero.querySelector('.copy')
  const controls=[rail,copy,hero.querySelector('#display')]
  let playing=false,paused=false,ready=false,armed=scrollY<=2,passed=false,startY=0,startX=0,timeout
+ let time=0
+ const score=active=>hero.dispatchEvent(new CustomEvent('score',{detail:{time,active}}))
  function finish(done=true){
   clearTimeout(timeout)
   if(!playing)return
   const refocus=transport.contains(document.activeElement)
-  playing=paused=false
+  playing=paused=false;score(false)
   root.classList.remove('playingRitual')
   if(done)hero.dataset.filmComplete='true'
   transport.hidden=true
@@ -34,6 +36,7 @@ export function presentation(hero,reduced){
   if(playing||reduced.matches)return
   delete hero.dataset.filmComplete
   clock.reset();playing=true;armed=paused=false
+  time=0;score(ready)
   pause.textContent='Pause'
   transport.hidden=false
   root.classList.add('playingRitual')
@@ -50,7 +53,7 @@ export function presentation(hero,reduced){
   start()
  }
  play.onclick=start
- pause.onclick=()=>{paused=!paused;clock.hold();pause.textContent=paused?'Resume':'Pause'}
+ pause.onclick=()=>{paused=!paused;clock.hold();score(!paused&&ready);pause.textContent=paused?'Resume':'Pause'}
  skip.onclick=()=>finish()
  window.addEventListener('wheel',e=>{
   if(!e.ctrlKey&&!e.metaKey&&e.deltaY>0&&e.deltaY>Math.abs(e.deltaX))trigger(e)
@@ -82,19 +85,21 @@ export function presentation(hero,reduced){
  window.addEventListener('pagehide',()=>finish())
  window.addEventListener('hashchange',()=>finish())
  document.addEventListener('visibilitychange',()=>clock.hold())
- document.addEventListener('focusin',e=>{if(playing&&!hero.contains(e.target)&&!e.target.closest('#mast,dialog'))finish()})
+ document.addEventListener('focusin',e=>{if(playing&&!hero.contains(e.target)&&!e.target.closest('#mast,dialog,#listen'))finish()})
  reduced.addEventListener('change',()=>finish())
  return {
   ready(){ready=true;clearTimeout(timeout)},
   stop:finish,
   get active(){return playing},
   get paused(){return paused},
-  hold(){clock.hold()},
+  hold(){clock.hold();if(playing)score(false)},
   progress(now){
    if(!playing)return 0
    if(blocked()||paused){clock.hold();return clock.tick(now)}
    const value=clock.tick(now)
+   time=value*duration/1000
    if(value===1)finish()
+   else score(true)
    return value
   }
  }
