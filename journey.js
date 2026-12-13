@@ -14,14 +14,44 @@ let introTimer;
 let clean=false,blast=null,start=null;window.motion={p:0,k:0};
 const play=document.createElement('button');play.className='manual';play.hidden=true;scene.append(play);
 const showPlay=()=>{if(start!==null)return;play.hidden=false;play.textContent=i===2?'▶ Play Asr · Peacock':'▶ Play film'};
+const listen=document.createElement('button')
+listen.id='listen'
+listen.type='button'
+document.body.append(listen)
+let wantsSound=true
+try{wantsSound=localStorage.getItem('ishq-score')!=='off'}catch{}
+function showSound(){
+ listen.setAttribute('aria-pressed',String(!film.muted))
+ listen.setAttribute('aria-label',film.muted?'Enable film sound':'Mute film')
+ listen.textContent=film.muted?(wantsSound?'Tap for sound':'Sound off'):'Sound on'
+}
+function playFilm(){
+ film.muted=!wantsSound
+ showSound()
+ film.play().catch(err=>{
+  if(err.name==='AbortError')return
+  if(err.name!=='NotAllowedError'||film.muted){showPlay();return}
+  film.muted=true;showSound()
+  film.play().catch(showPlay)
+ })
+}
+listen.onclick=()=>{
+ wantsSound=film.muted
+ try{localStorage.setItem('ishq-score',wantsSound?'on':'off')}catch{}
+ film.muted=!wantsSound
+ showSound()
+ if(wantsSound&&film.paused)replay()
+}
+film.addEventListener('volumechange',showSound)
+showSound()
 function begin(){
  play.hidden=true;
  if(i===4&&film.readyState<4&&!film.error){
-  const ready=()=>{clearTimeout(limit);film.removeEventListener('canplaythrough',ready);if(start===null)film.play().catch(showPlay)};
+  const ready=()=>{clearTimeout(limit);film.removeEventListener('canplaythrough',ready);if(start===null)playFilm()};
   const limit=setTimeout(ready,3500);
   film.addEventListener('canplaythrough',ready,{once:true});return
  }
- film.play().catch(showPlay)
+ playFilm()
 }
 play.onclick=()=>{if(film.error)film.load();begin()};
 function reveal(){clearTimeout(introTimer);play.hidden=true;if(start===null)start=performance.now()}
@@ -30,18 +60,18 @@ q('#skip').onclick=()=>{film.pause();blast=null;reveal()};q('#replay').onclick=r
 if(!movie){film.hidden=true;q('#skip').hidden=true;q('#replay').textContent='↻ Restart'}
 else{
  film.onended=reveal;film.onplaying=()=>{play.hidden=true;if(i===4&&!scene.classList.contains('tracking')){scene.classList.add('tracking');introTimer=setTimeout(()=>{if(start===null)reveal()},5100)}};
- film.onerror=()=>{if(i===4&&!film.dataset.fallback){film.dataset.fallback='1';film.src='assets/isha-stars.mp4';if(!reduce)begin();return}if(i===2&&!film.dataset.remote){film.dataset.remote='1';film.src='https://thinkingods.com/demos/peacock-hero/hero.mp4';if(!reduce)begin()}else showPlay()};
+ film.onerror=()=>{showPlay()};
  if(nature){
   const name=d.n.toLowerCase();
   scene.classList.add('sunset','nature',name);
   q('.wordmark').innerHTML=i===1?'Zu<em>hr</em>':i===3?'Mag<em>hrib</em>':'Is<em>ha</em>';
   film.poster=i===4?'assets/isha-starlight.jpg':'assets/'+name+'-cover.jpg?v=wild9';
   film.setAttribute('aria-label',i===1?'An orange butterfly on sunlit yellow flowers':i===3?'A kingfisher perched on a curved branch':'Stars moving above a still lake at night');
-  film.src=i===4?'assets/isha-starlight-4k.mp4':'assets/'+name+'-4k.mp4?v=wild9';
+  film.src=i===4?'assets/isha-starlight-4k.mp4?v=70':'assets/'+name+'-4k.mp4?v=70';
   q('#replay').textContent=i===1?'↻ Replay butterfly':i===3?'↻ Replay kingfisher':'↻ Replay film';
  }
  if(i===2){scene.classList.add('peacock');const title=document.createElement('div');title.className='peacockName';title.textContent='Asr';film.after(title);film.poster='assets/peacock.jpg';q('#replay').textContent='↻ Replay peacock'}
- if(!film.hasAttribute('src'))film.src=i===0?'assets/fajr-fullhd.mp4':'film.mp4'
+ if(!film.hasAttribute('src'))film.src=i===0?'assets/fajr-fullhd.mp4?v=70':'film.mp4?v=70'
 }
 if(!movie)reveal();else if(reduce&&(i===2||cinematic)){film.pause();showPlay()}else if(reduce)reveal();else if(i===4){
  const resume=()=>{clearTimeout(timeout);window.removeEventListener('isha-ready',resume);if(start===null)begin()};
