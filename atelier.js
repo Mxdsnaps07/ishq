@@ -9,9 +9,9 @@ function pick(i,auto=false){manual=!auto;active=(i+5)%5;shade(active);const d=da
  for(const k of ['glow','deep'])get('#hero').style.setProperty('--'+k,d[k])
  get('#ghost').textContent=d.n;get('#explore').textContent='Discover '+d.n;get('#hour').textContent='0'+(active+1)+' / 05     ·     '+d.time+'     ·     Eau de parfum';get('#title').textContent=d.n;document.body.style.setProperty('--night',d.deep);get('#line').textContent=d.text
  get('#notes').replaceChildren(...['Top','Heart','Base'].map(k=>{const a=document.createElement('div'),b=document.createElement('span');b.textContent=k;a.append(b,d[k.toLowerCase()]);return a}))
- get('#filmLink').textContent='Find a scent';get('#filmLink').href='#finder';get('#fallback').src=art(active);get('#fallback').alt='ISHQ '+d.n
+ get('#filmLink').textContent='Watch film';get('#filmLink').href=link(active);get('#fallback').src=art(active);get('#fallback').alt='ISHQ '+d.n
  get('#stage').setAttribute('aria-label',d.n+' · Use arrows to change perfume or Enter to watch the film')
- get('#filmLink').setAttribute('aria-label','Find a scent')
+ get('#filmLink').setAttribute('aria-label','Watch '+d.n+' film')
  Array.from(get('#rail').children).forEach((b,j)=>b.setAttribute('aria-pressed',active===j))
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)get('#title').animate([{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420})
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -22,6 +22,7 @@ function pick(i,auto=false){manual=!auto;active=(i+5)%5;shade(active);const d=da
  shop.set(active)}
 get('#explore').onclick=()=>location.href=link(active)
 get('.next').onclick=()=>pick(active+1);get('.prev').onclick=()=>pick(active-1);get('#personal').onclick=()=>shop.options()
+get('#fallback').onclick=()=>location.href=link(active)
 get('#stage').onclick=()=>{if(!window.turned)location.href=link(active)}
 function follow(){
  if(!manual&&current().index!==active&&!document.querySelector('dialog[open]'))pick(current().index,true)

@@ -121,3 +121,38 @@ html:not(.playingRitual) .cinema #hero #ghost{opacity:.055;top:44%;left:70%;font
  #finder .match a{align-self:stretch;text-align:center}
 }
 @media(max-width:350px){#housebar .atelierLink span{display:none}}
+#display #fallback{cursor:pointer}
+#hero #filmLink::before{content:"";display:inline-block;margin-right:7px;border-left:7px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent}
+body[data-standalone=film] main{height:280vh;height:280svh}
+body[data-standalone=film] section{height:100vh;height:100svh}
+body[data-standalone=film] section .manual{z-index:12}
+body[data-standalone=film] section .still{width:50%;left:46%;object-fit:contain}
+body[data-standalone=film] section.peacock .peacockName{opacity:calc(1 - var(--show,0))}
+@media(max-width:720px) and (orientation:portrait){
+ body[data-standalone=film] main section .still{left:0;width:100%;height:59%;padding:calc(var(--head) + 38px) 0 1vh}
+ body[data-standalone=film] main section aside{top:69%;width:90%;left:5%}
+ body[data-standalone=film] main section aside h1{font-size:clamp(27px,4.6svh,44px);margin:5px 0}
+ body[data-standalone=film] main section aside p{font-size:clamp(12px,1.8svh,15px);line-height:1.4}
+}
+@media(max-height:660px) and (orientation:portrait){
+ body[data-standalone=film] main section .still{height:53%}
+ body[data-standalone=film] main section aside{top:62%}
+ body[data-standalone=film] main section aside small{display:none}
+}
+body[data-standalone=film] section.ready aside p{overflow:visible;max-height:none}
+.filmOpening{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:italic clamp(72px,15vw,200px)/1 Is,Georgia,serif;color:#fff9ee;opacity:0;z-index:1;transition:opacity .22s}
+body[data-standalone=film] section.peacock video{object-fit:cover;inset:0;width:100%;height:100%}
+@media(max-aspect-ratio:3/4){
+ body[data-standalone=film] main section.peacock:not(.ready){background:#c1cbb9}
+ body[data-standalone=film] main section.peacock video{height:min(100svh,100vw);margin:auto;mask-image:linear-gradient(transparent,black 11%,black 89%,transparent)}
+}
+body[data-standalone=film] main section .wordmark,
+body[data-standalone=film] main section .peacockName{top:max(calc(var(--head) + 22px),14svh)}
+@media(max-width:740px) and (orientation:portrait){
+ body[data-standalone=film] main section .wordmark,
+ body[data-standalone=film] main section .peacockName{top:max(calc(var(--head) + 52px),15svh)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body[data-standalone=film] main section .wordmark,
+ body[data-standalone=film] main section .peacockName{font-size:17svh}
+}

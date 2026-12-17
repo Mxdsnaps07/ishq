@@ -1,4 +1,4 @@
-import {presentation} from './playback.js?v=71'
+import {presentation} from './playback.js?v=72'
 import {water,fluidMesh} from './liquid.js?v=60'
 import {ribbons3D} from './ribbons.js'
 import {lens} from './atomiser.js?v=61'
@@ -93,7 +93,7 @@ function redraw(){
 window.addEventListener('variant',redraw);redraw()
 const compact=matchMedia('(max-height:619px), (min-width:741px) and (max-height:680px)')
 canvas.onpointerdown=e=>{down=pos=e.clientX;window.turned=false;canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{dirty=true;parallax=(e.clientX/innerWidth-.6)*.4;if(down!==null){angle+=(e.clientX-pos)*.014;pos=e.clientX;if(Math.abs(pos-down)>5)window.turned=true}}
+canvas.onpointermove=e=>{dirty=true;parallax=(e.clientX/innerWidth-.6)*.4;if(down!==null){angle+=(e.clientX-pos)*.014;pos=e.clientX;if(Math.abs(pos-down)>11)window.turned=true}}
 canvas.onpointerup=canvas.onlostpointercapture=()=>{down=null}
 canvas.onpointercancel=()=>{down=null;window.turned=true}
 let frame=0,p=0,lastProgress=-1,clock=0

@@ -43,7 +43,9 @@ function play(){
   render()
  })
 }
-function sync(t,active){
+track.preservesPitch=true
+function sync(t,active,rate){
+ if(active&&Number.isFinite(rate)&&Math.abs(track.playbackRate-rate)>.04)track.playbackRate=rate
  at=t
  if(active!==running){
   running=active;render()
@@ -71,5 +73,5 @@ for(const event of ['click','keydown','touchend'])document.addEventListener(even
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else play()})
 window.addEventListener('pagehide',()=>{running=false;stop()})
 render()
-intro.addEventListener('score',e=>sync(e.detail.time,e.detail.active))
+intro.addEventListener('score',e=>sync(e.detail.time,e.detail.active,e.detail.rate))
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['class']})
