@@ -1,0 +1,123 @@
+:root{--mast-h:72px}
+#housebar{position:fixed;inset:0 0 auto;box-sizing:border-box;z-index:45;display:flex;align-items:center;justify-content:flex-start;gap:clamp(18px,3vw,48px);height:var(--head);padding:var(--safe-top) max(5%,var(--edge)) 0;color:#fff9ee;background:linear-gradient(#08101966,transparent);border-bottom:1px solid #ffffff26;font:12px Arial,sans-serif;letter-spacing:.04em}
+#housebar a,#housebar button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;white-space:nowrap;color:inherit;text-decoration:none;background:none;padding:0;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:none}
+#housebar .monogram{flex-direction:column;font:30px/1 Is,Georgia,serif;letter-spacing:.13em}
+#housebar small{font:8px/1.6 Arial;letter-spacing:.37em}
+#housebar .destinations{display:flex;gap:32px;margin:auto}
+#housebar .atelierLink{margin-left:auto;border:1px solid #fff5;border-radius:100px;padding:0 17px;gap:12px}
+#housebar .atelierLink span{font-size:16px}
+#housebar [data-cart]:before{content:"";width:16px;height:17px;margin-right:7px;background:currentColor;clip-path:polygon(0 100%,6% 27%,26% 27%,26% 14%,35% 2%,65% 2%,74% 14%,74% 27%,94% 27%,100% 100%,0 100%,10% 92%,90% 92%,86% 35%,14% 35%,10% 92%,0 100%,26% 27%,66% 27%,66% 16%,60% 10%,40% 10%,34% 16%,34% 27%,26% 27%)}
+body[data-standalone] #housebar,body.scrolled #housebar{background:#101a22f5;color:#fff8e9}
+body[data-standalone=page] #housebar{background:#fff;color:#122039;border-color:#15243a21}
+body[data-standalone=page] #housebar .atelierLink{border-color:#12203940}
+body[data-standalone=film] #listen,#hero #listen{top:calc(var(--head) + 12px);right:4%;min-height:40px;z-index:10}
+body[data-standalone=film] main section:not(.ready) .shopDock{display:none}
+body[data-standalone=film] main section .filmBar{bottom:calc(8px + var(--safe-bottom));padding:0 12px;border-radius:25px;color:white;background:#10171cb8;min-height:44px;letter-spacing:.06em}
+body[data-standalone=film] .filmBar button{min-height:42px;color:inherit}
+body[data-standalone=film] .filmBar span{visibility:visible}
+body[data-standalone=film] #stage[hidden]{display:none}
+body[data-standalone=film] .shopDock{bottom:calc(62px + var(--safe-bottom))}
+#hero #clockButton{position:absolute;left:5%;top:calc(var(--head) + 14px);height:36px;z-index:4;color:var(--accent);font:11px Arial;letter-spacing:.05em}
+.playingRitual #clockButton,.playingRitual #housebar{visibility:hidden}
+#hero .arch{border-color:#fff3;box-shadow:inset 0 0 60px #ffffff08}
+#hero #rail button{position:relative;opacity:.73;transition:color .35s,opacity .35s}
+#hero #rail button[aria-pressed=true]{color:var(--accent);opacity:1;border-color:var(--accent)}
+#hero .arr{display:grid;place-items:center;padding:0;background:#08121d30}
+#hero .arr:hover,#housebar .atelierLink:hover{background:#ffffff14}
+#hero #explore{min-height:46px;font-weight:500;letter-spacing:.015em}
+#hero .actions{letter-spacing:.06em}
+#hero #notes div{display:flex;align-items:center;gap:12px}
+#hero #notes span{text-align:left;flex:none}
+#hero #notes{display:grid;gap:6px}
+#collection{padding:clamp(54px,8vw,140px) 5%}
+#collection .tile{padding:clamp(14px,1.6vw,26px);text-align:center;border-radius:120px 120px 12px 12px;overflow:hidden}
+#collection .tile h3{font:clamp(38px,4vw,76px)/1 Is,Georgia,serif;margin:12px 0}
+#collection .tile .pair{display:block;font:italic clamp(18px,1.6vw,28px)/1.2 Is,Georgia,serif;color:#fffbefdd}
+#collection .tile .tileGlass{display:grid;place-items:center;margin:12px auto 20px}
+#collection .tile button{min-height:44px}
+#collection .tile img{object-fit:contain;max-width:94%}
+#story{background:linear-gradient(120deg,#0b1620,var(--night,#233b3c));padding-block:10vw}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:840px){
+ :root{--mast-h:60px}
+ #housebar{gap:14px;padding-inline:max(16px,var(--edge));font-size:12px;letter-spacing:0}
+ #housebar .destinations{display:none}
+ #housebar .monogram{font-size:24px}
+ #housebar small{font-size:7px}
+ #housebar .atelierLink{padding:0 12px;gap:5px;min-height:38px}
+ #housebar [data-cart]:before{display:none}
+ #hero #clockButton{left:12px;top:var(--head);font-size:10px;letter-spacing:0}
+ #hero #listen,body[data-standalone=film] #listen{right:12px;top:calc(var(--head) + 3px);padding:0 10px;min-height:32px;font-size:9px;letter-spacing:.05em}
+ #hero #listen span{display:none}
+ #hero #listen{min-height:38px}
+ #hero #notes{justify-content:center;gap:3px}
+ .cinema #hero #notes div{gap:4px}
+ #hero #notes span{font-size:9px}
+ .cinema #hero .copy #hour{letter-spacing:.14em}
+ #collection #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible}
+ #collection .tile{width:auto;min-width:0;padding:12px}
+ #collection .tile img{height:clamp(140px,39vw,230px)}
+ #collection .tile small{font-size:9px;letter-spacing:.095em}
+ #collection .tile .pair{min-height:44px}
+ #collection .tile:last-child{grid-column:1/-1;border-radius:12px}
+ #collection .tile:last-child button{max-width:215px}
+ #story{padding-block:80px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ html:not(.playingRitual) .cinema #hero{padding-top:calc(var(--head) + 35px)}
+ html:not(.playingRitual) .cinema #hero #display{min-height:206px}
+ .cinema #hero #rail{width:100%}
+ .cinema #hero #rail button{font-size:clamp(17px,5vw,24px)}
+ .cinema #hero .actions{gap:14px}
+ .cinema #hero .actions button,.cinema #hero .actions a{font-size:10px}
+ body[data-standalone=film] main section .wordmark,body[data-standalone=film] main section .peacockName{top:15svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--mast-h:46px}
+ #hero #clockButton{display:none}
+ #housebar .monogram{font-size:21px}
+ #housebar .atelierLink{min-height:34px}
+ body[data-standalone=film] .shopDock{width:55%;bottom:56px}
+}
+@media(max-width:350px){
+ #housebar{padding-inline:10px;gap:9px;font-size:11px}
+ #housebar .atelierLink{padding-inline:9px}
+ #hero .actions{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){#hero .hint{display:none!important}}
+#housebar #menuToggle{display:none}
+#finder{background:#f6f2eb;color:#162526;padding:clamp(54px,7vw,110px) 7%}
+#finder h2{margin:18px 0 36px;font-size:clamp(45px,6.6vw,108px)}
+#finder i{color:#74604d}
+#samples{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+#samples button{display:flex;flex-direction:column;align-items:center;gap:13px;font:clamp(18px,1.6vw,28px) Is,Georgia,serif;padding:6px 0}
+#samples .sample{width:min(90%,100px);height:auto;transition:transform .38s ease}
+#samples button[aria-pressed=true] .sample{outline:1px solid currentColor;outline-offset:4px}
+#samples button:hover .sample{transform:translateY(-4px)}
+#finder .match{margin-top:32px;border-top:1px solid #14292530;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:24px}
+#finder strong{font:32px Is,Georgia,serif}
+#finder .match p{color:#454741;font:15px/1.45 Arial;margin:6px 0;max-width:none}
+#finder .match a{background:var(--tone);color:#fffaf3;font:14px Arial;padding:16px 26px;white-space:nowrap;border-radius:60px;transition:background .35s}
+html:not(.playingRitual) .cinema #hero #ghost{opacity:.055;top:44%;left:70%;font-size:min(22vw,40vh);white-space:nowrap}
+@media(max-width:1000px){
+ #samples{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:22px}
+ #housebar .destinations{gap:18px}
+}
+@media(max-width:840px){
+ #housebar #menuToggle{display:inline-flex;width:34px;flex:none}
+ #housebar{gap:9px;padding-inline:10px 16px}
+ #housebar .destinations.expanded{display:flex;position:absolute;top:100%;left:0;right:0;padding:14px 6%;background:#101a22;color:ivory;flex-direction:column;align-items:start;gap:4px;box-shadow:0 28px 40px #0003}
+ #housebar .destinations a{font:24px Is,Georgia,serif;width:100%;justify-content:flex-start}
+ #housebar .atelierLink{padding-inline:10px}
+}
+@media(max-width:740px) and (orientation:portrait){
+ html:not(.playingRitual) .cinema #hero #ghost{top:29%;left:50%;font-size:36vw}
+ #finder{padding-inline:16px}
+ #finder h2{margin:12px 0 24px}
+ #samples{gap:14px 5px}
+ #samples button{font-size:clamp(13px,4.3vw,21px)}
+ #samples .sample{width:78%}
+ #finder .match{align-items:flex-start;flex-direction:column;gap:12px}
+ #finder .match a{align-self:stretch;text-align:center}
+}
+@media(max-width:350px){#housebar .atelierLink span{display:none}}

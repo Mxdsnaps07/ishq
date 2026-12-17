@@ -83,7 +83,11 @@ main{display:grid;grid-template-columns:53% 47%;max-width:1540px;margin:auto;min
 #choices button:has(strong){padding-right:42px}
 @media(max-width:780px){#quick .noteLine,#recipe .noteLine{gap:3px}.noteLine small{width:42px}#work .notePill{font-size:12px;padding:8px}#work span.notePill{font-size:11px;padding:4px}#quick .readySummary{gap:0}#choices button:has(strong){padding-right:10px}}
 </style>
-<link rel="stylesheet" href="boutique.css?v=45"><link rel="stylesheet" href="devices.css?v=65"><link rel="stylesheet" href="lab.css"><body data-standalone="page"><a href="index.html" style="position:fixed;top:10px;left:12px;z-index:999;background:#112e27;color:ivory;padding:9px 15px;border-radius:24px">← ISHQ</a>
+<link rel="stylesheet" href="boutique.css?v=45"><link rel="stylesheet" href="devices.css?v=65"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="house.css?v=71"><body data-standalone="page"><header id="housebar"><button id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="houseLinks"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 3h20M0 11h15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<a class="monogram" href="index.html">ISHQ<small>PARFUMS</small></a>
+<div id="houseLinks" class="destinations"><a href="index.html#finder">Fragrance finder</a><a href="index.html#collection">Collection</a><a href="index.html#story">Our story</a></div>
+<a class="atelierLink" href="blend.html">Create your scent <span aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 12 12 2M3 2h9v9" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></a>
+<button type="button" data-cart>Bag (0)</button></header>
 <main><div id="scene"><canvas id="stage" aria-label="Your perfume in the ISHQ fluted bottle"></canvas><small id="caption" role="status"></small></div>
 <section id="work"><small id="phase"></small><div id="steps"></div><div id="question" aria-live="polite"></div><div id="choices"></div><div id="recipe"></div><div id="controls"></div></section></main>
-<script src="catalog.js"></script><script src="store.js?v=65"></script><script type="module" src="blend.js?v=67"></script></html>
+<script src="catalog.js"></script><script src="store.js?v=71"></script><script type="module" src="blend.js?v=71"></script></html>

@@ -1,6 +1,6 @@
 (()=>{
 const panel=document.createElement('dialog');panel.id='shopPanel';panel.setAttribute('aria-label','ISHQ shop');document.body.append(panel)
-const key='ishq-cart-2',rates={50:399,100:899},money=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const key='ishq-cart-2',rates={50:399,100:899},money=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 function read(){try{return JSON.parse(localStorage.getItem(key)||'[]').filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<=15&&x.i!==5&&[50,100].includes(x.size)&&['Silver','Gold','Rose gold'].includes(x.finish)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=20)}catch{return []}}
 let editions=[]
 const titleFor=i=>data[i]?.n||editions.find(x=>x.slot===i)?.name||'Unavailable edition'
@@ -53,5 +53,18 @@ document.addEventListener('click',e=>{
  if('keep' in a&&direct){const x=direct[0];direct=null;add(false,x)}else if('dismiss' in a)panel.close();else if('cart' in a)bag();else if('check' in a){checkout()}else if('config' in a)options(true);else if('add' in a)add(false);else if('buy' in a)add(true);else if('minus' in a||'plus' in a||'remove' in a){let j=+(a.minus??a.plus??a.remove);if('remove' in a||('minus'in a&&cart[j].qty===1))cart.splice(j,1);else cart[j].qty=Math.min(20,cart[j].qty+('plus'in a?1:-1));save();bag();return true}
 })
 window.addEventListener('storage',e=>{if(e.key===key){cart=read();count();if(panel.open&&!panel.classList?.contains('invitation'))bag()}})
-window.shop={editions:x=>editions=x,add,items:()=>structuredClone(cart),bag,checkout:()=>{direct=null;checkout()},change:(j,n)=>{if(!cart[j])return;if(!n)cart.splice(j,1);else cart[j].qty=Math.min(20,Math.max(1,cart[j].qty+n));save()},price:()=>money(rates[50]),set,options,initDetail,blend:(label,notes,buy)=>add(buy,{i:2,size:50,finish:'Silver',qty:1,label,notes})};count()
+window.shop={editions:x=>editions=x,add,items:()=>JSON.parse(JSON.stringify(cart)),bag,checkout:()=>{direct=null;checkout()},change:(j,n)=>{if(!cart[j])return;if(!n)cart.splice(j,1);else cart[j].qty=Math.min(20,Math.max(1,cart[j].qty+n));save()},price:()=>money(rates[50]),set,options,initDetail,blend:(label,notes,buy)=>add(buy,{i:2,size:50,finish:'Silver',qty:1,label,notes})};count()
 })()
+
+function tintHeader(){document.body.classList.toggle('scrolled',scrollY>24)}
+window.addEventListener('scroll',tintHeader,{passive:true})
+tintHeader()
+
+const toggle=document.querySelector('#menuToggle')
+if(toggle){
+ const nav=document.querySelector('#houseLinks')
+ const expand=open=>{toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('expanded',open)}
+ document.addEventListener('click',e=>expand(toggle.contains(e.target)&&!nav.classList.contains('expanded')))
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('expanded')){expand(false);toggle.focus()}})
+ window.addEventListener('scroll',()=>expand(false),{passive:true})
+}

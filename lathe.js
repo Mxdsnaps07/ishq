@@ -6,8 +6,8 @@ import {turnBottle} from './turn.js'
 import {printLabel} from './label.js'
 // Orthographic projection of a turned, fluted bottle when WebGL is unavailable.
 export function homeScene(canvas){
- const views=data.map((_,i)=>fallback(i,canvas))
- return {redraw:v=>views[v.i].paint(v),draw:(v,h)=>views[v.i].draw(h)}
+ const views=[]
+ return {redraw:v=>{if(!views[v.i])views[v.i]=fallback(v.i,canvas);views[v.i].paint(v)},draw:(v,h)=>views[v.i].draw(h)}
 }
 export function fallback(i,home,thumbnail){
  const get=x=>document.getElementById(x)
@@ -21,7 +21,7 @@ export function fallback(i,home,thumbnail){
  const slosh=water(),puff=lens();let settling=0
  function draw(hp){
  const h0=home?hp:null
- const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2)
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,1.6,Math.sqrt(1100000/(w*h)))
  if(!w||!h)return
  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
  const zoom=canvas.closest('#premiere')?1:(m.zoom||1)
@@ -41,7 +41,7 @@ export function fallback(i,home,thumbnail){
  ctx.fillStyle=shade
  ctx.beginPath()
  for(const [y,r] of profile)ctx.lineTo(-r,y)
- const [end,rad]=profile.at(-1)
+ const [end,rad]=profile[profile.length-1]
  ctx.ellipse(0,end,rad,rad*tilt,0,Math.PI,0,true)
  for(const [y,r] of [...profile].reverse())ctx.lineTo(r,y)
  ctx.closePath();ctx.fill()

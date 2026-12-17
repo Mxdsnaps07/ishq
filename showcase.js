@@ -1,19 +1,40 @@
-import {presentation} from './playback.js?v=68'
+import {presentation} from './playback.js?v=71'
 import {water,fluidMesh} from './liquid.js?v=60'
 import {ribbons3D} from './ribbons.js'
 import {lens} from './atomiser.js?v=61'
 import {ritual,molecule} from './ritual.js'
+async function boot(){
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const canvas=document.getElementById('stage')
+let canvas=document.getElementById('stage')
 const hero=document.querySelector('#hero'),home=document.querySelector('#home'),sequence=document.querySelector('#sequence span')
 const film=presentation(hero,reduced)
 let renderer,dirty=true,lightweight=false
-try{renderer=await glassScene()}catch{lightweight=true;renderer=(await import('./lathe.js?v=61')).homeScene(canvas)}
+try{
+ if(navigator.deviceMemory<=2||navigator.connection?.saveData)throw Error('compact')
+ renderer=await glassScene()
+}catch{
+ lightweight=true
+ const clean=canvas.cloneNode(false)
+ canvas.replaceWith(clean);canvas=clean
+ canvas.onclick=()=>{if(!window.turned)document.querySelector('#explore').click()}
+ renderer=(await import('./lathe.js?v=71')).homeScene(canvas)
+}
+function showStill(){
+ film.stop()
+ canvas.hidden=true
+ canvas.style.display='none'
+ document.getElementById('fallback').hidden=false
+ document.documentElement.classList.remove('assembly')
+ hero.classList.remove('assembling')
+ for(const prop of ['--center','--hide','--progress'])hero.style.removeProperty(prop)
+}
+canvas.addEventListener('webglcontextlost',showStill)
+function compactScreen(){return innerWidth<800}
 async function glassScene(){
  const T=await import('./three.js')
  const {r,s,cam,sun,gold,bottle,printLabel}=await import('./flacon.js?v=46')
  const colors=['#327abb','#cb882d','#078458','#bd4925','#313579']
- const models=data.map((d,i)=>{const m=bottle([d.n,'',colors[i]],i);m.group.visible=false;m.flow=fluidMesh(m.juice,m.meniscus);return m})
+ const models=[];function model(i){if(models[i])return models[i];const d=data[i];const m=bottle([d.n,'',colors[i]],i);m.group.visible=false;m.flow=fluidMesh(m.juice,m.meniscus);return models[i]=m}
  const crystal=new T.MeshPhysicalMaterial({metalness:.28,roughness:.08,clearcoat:1,transparent:true,opacity:.92})
  const bead=new T.SphereGeometry(1,16,10)
  const dots=Array.from({length:26},(_,j)=>{
@@ -24,19 +45,19 @@ async function glassScene(){
 
  const fit=()=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return
-  const ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(1600000/(w*h)))
+  const ratio=Math.min(devicePixelRatio,compactScreen()?1.25:1.6,Math.sqrt(1250000/(w*h)))
   if(r.getPixelRatio()!==ratio)r.setPixelRatio(ratio)
   r.setSize(w,h,false);cam.top=Math.max(2,1.56*h/w);cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix()
  }
  new ResizeObserver(fit).observe(canvas);fit()
  function redraw(v){
   gold.color.set({'Gold':0xedc280,'Silver':0xf4f7fa,'Rose gold':0xe5997c}[v.finish])
-  const m=models[v.i];printLabel(m.label.image.getContext('2d'),data[v.i].n,v.size,v.label);m.label.needsUpdate=true
+  const m=model(v.i);printLabel(m.label.image.getContext('2d'),data[v.i].n,v.size,v.label);m.label.needsUpdate=true
   crystal.color.set(data[v.i].accent)
  }
  function draw(v,h){
-  const m=models[v.i]
-  for(const model of models)model.group.visible=model===m
+  const m=model(v.i)
+  for(const obj of models)if(obj)obj.group.visible=obj===m
   m.group.position.set(h.x,h.y,0);m.group.scale.setScalar(h.scale)
   m.body.rotation.set(0,h.rotation,h.tilt,'ZXY')
   m.cap.position.set(h.capX,h.capY,0);m.cap.rotation.y=h.uncork*1.4
@@ -80,7 +101,8 @@ new ResizeObserver(()=>{dirty=true}).observe(canvas)
 document.fonts.ready.then(redraw)
 reduced.addEventListener('change',()=>{dirty=true})
 function update(t){
- try{paintFrame(t)}catch(err){film.stop(false);throw err}
+ if(canvas.hidden)return
+ try{paintFrame(t)}catch{showStill();return}
  requestAnimationFrame(update)
 }
 function paintFrame(t){
@@ -118,8 +140,11 @@ function paintFrame(t){
  h.slope=fluid.slope+.042*h.wave;h.ripple=fluid.phase
  if(fluid.active)dirty=true
  renderer.draw(v,h)
- document.getElementById('fallback').hidden=true
+ document.getElementById('fallback').hidden=!canvas.hidden
 }
 document.documentElement.classList.add('assembly')
 film.ready()
 requestAnimationFrame(update)
+
+}
+boot().catch(()=>{document.documentElement.classList.remove('playingRitual','assembly');document.getElementById('fallback').hidden=false})

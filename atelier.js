@@ -1,17 +1,17 @@
 const get=s=>document.querySelector(s),link=i=>i===2?'asr.html':'detail.html?scent='+data[i].n.toLowerCase(),art=i=>'assets/'+data[i].n.toLowerCase()+'-luxury.webp?v=4'
 let active,manual=false
-import {current,shade} from './moments.js'
+import {current,shade,clock} from './moments.js'
 data.forEach((d,i)=>{
  const b=document.createElement('button');b.innerHTML='<b style="--chip:'+d.accent+'"></b>'+d.n;b.onclick=()=>pick(i);get('#rail').append(b)
- const card=document.createElement('article');card.className='tile';card.style.background='radial-gradient(ellipse at 50% 28%,'+d.glow+','+d.deep+' 72%)';card.innerHTML='<a href="'+link(i)+'"><span class="tileGlass" data-glass="'+i+'"><img loading="lazy" decoding="async" src="'+art(i)+'" alt=""></span><small>0'+(i+1)+' · '+d.time+'</small><h3>'+d.n+'</h3>Watch film →</a><button>Shop '+d.n+'</button>';card.querySelector('button').onclick=()=>location.href=link(i);get('#cards').append(card)
+ const card=document.createElement('article');card.className='tile';card.style.background='radial-gradient(ellipse at 50% 28%,'+d.glow+','+d.deep+' 72%)';card.innerHTML='<a href="'+link(i)+'"><span class="tileGlass" data-glass="'+i+'"><img loading="lazy" decoding="async" src="'+art(i)+'" alt=""></span><small>0'+(i+1)+' · '+d.time+'</small><h3>'+d.n+'</h3><span class="pair">'+d.top.split(' · ').slice(0,2).join(' · ')+'</span></a><button>Watch film →</button>';card.querySelector('button').onclick=()=>location.href=link(i);get('#cards').append(card)
 })
 function pick(i,auto=false){manual=!auto;active=(i+5)%5;shade(active);const d=data[active];document.documentElement.style.setProperty('--accent',d.accent)
  for(const k of ['glow','deep'])get('#hero').style.setProperty('--'+k,d[k])
- get('#ghost').textContent=d.n;get('#explore').textContent='Discover '+d.n;get('#hour').textContent='0'+(active+1)+' / 05     ·     '+d.time+'     ·     Eau de parfum';get('#title').textContent=d.n;get('#line').textContent=d.text
+ get('#ghost').textContent=d.n;get('#explore').textContent='Discover '+d.n;get('#hour').textContent='0'+(active+1)+' / 05     ·     '+d.time+'     ·     Eau de parfum';get('#title').textContent=d.n;document.body.style.setProperty('--night',d.deep);get('#line').textContent=d.text
  get('#notes').replaceChildren(...['Top','Heart','Base'].map(k=>{const a=document.createElement('div'),b=document.createElement('span');b.textContent=k;a.append(b,d[k.toLowerCase()]);return a}))
- get('#filmLink').href=link(active);get('#fallback').src=art(active);get('#fallback').alt='ISHQ '+d.n
+ get('#filmLink').textContent='Find a scent';get('#filmLink').href='#finder';get('#fallback').src=art(active);get('#fallback').alt='ISHQ '+d.n
  get('#stage').setAttribute('aria-label',d.n+' · Use arrows to change perfume or Enter to watch the film')
- get('#filmLink').setAttribute('aria-label','Watch '+d.n+' film')
+ get('#filmLink').setAttribute('aria-label','Find a scent')
  Array.from(get('#rail').children).forEach((b,j)=>b.setAttribute('aria-pressed',active===j))
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)get('#title').animate([{opacity:.1,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420})
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -29,7 +29,10 @@ function follow(){
 addEventListener('momentchange',e=>{if(e.detail.force)manual=false;follow()})
 document.addEventListener('close',follow,true)
 pick(current().index,true)
-
+if(typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+ clock(get('#hero'))
+ get('#clockButton').hidden=false
+}
 const stage=get('#stage')
 stage.tabIndex=0
 stage.setAttribute('role','button')
@@ -38,7 +41,7 @@ get('#hero').addEventListener('keydown',event=>{
  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
   event.preventDefault();pick(active+(event.key==='ArrowRight'?1:-1))
   if(event.target.closest('#rail'))get('#rail').children[active].focus({preventScroll:true})
- }else if(event.target===stage&&['Enter',' '].includes(event.key)){event.preventDefault();location.href=link(active)}
+ }else if(event.target.id==='stage'&&['Enter',' '].includes(event.key)){event.preventDefault();location.href=link(active)}
 })
 let origin
 stage.addEventListener('pointerdown',e=>{
@@ -103,3 +106,23 @@ if('IntersectionObserver' in window){
  },{threshold:.09})
  document.querySelectorAll('.atelierCopy,.labelBottle>div,#collection h2,.tile,#story h2,#story p').forEach(el=>arrivals.observe(el))
 }
+
+import('./scent.js').then(({noteArt,meaning})=>{
+ const samples=get('#samples')
+ for(const [name,i] of [['Lemon',0],['Mint',0],['Mandarin',1],['Jasmine',1],['Cardamom',2],['Vetiver',2],['Rose',3],['Saffron',3],['Incense',4],['Oud',4]]){
+  const b=document.createElement('button')
+  b.innerHTML=noteArt(name)+name
+  b.onclick=()=>{
+   for(const other of samples.children)other.setAttribute('aria-pressed',String(b===other))
+   get('.match strong').textContent=name+'  ·  '+data[i].n
+   get('.match p').textContent=meaning(name)
+   get('.match a').textContent='Explore '+data[i].n+' →'
+   get('.match a').href=link(i)
+   get('#finder').style.setProperty('--tone',data[i].deep)
+  }
+  samples.append(b)
+ }
+ samples.firstElementChild.click()
+ get('#finder').hidden=false
+ if(location.hash==='#finder')get('#finder').scrollIntoView()
+}).catch(()=>{for(const a of document.querySelectorAll('a[href="#finder"]'))a.href='#collection'})

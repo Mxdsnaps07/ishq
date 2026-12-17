@@ -5,7 +5,7 @@ document.title='ISHQ '+d.n+' — '+d.time;
 scene.classList.toggle('ocean',i===0);
 scene.style.setProperty('--accent',d.accent);
 const bg='radial-gradient(ellipse at 65% 45%,'+d.glow+','+d.deep+' 65%,#080a0b)';
-q('.still').src='assets/'+d.n.toLowerCase()+'-luxury.webp?v=4';
+q('.still').alt='ISHQ '+d.n;q('.still').src='assets/'+d.n.toLowerCase()+'-luxury.webp?v=4';
 q('footer a:last-child').href=next.n==='Asr'?'asr.html':'detail.html?scent='+next.n.toLowerCase();
 q('footer a:last-child').textContent='Next · '+next.n+' ↗';
 q('#chapters').innerHTML=[[cinematic?d.time:('0'+(i+1))+' / '+d.time,d.n,d.text],...['Opening','Heart','Base'].map((n,j)=>{let notes=[d.top,d.heart,d.base][j].split(' · ');if(i===0&&j===0)return ['01 / Fresh opening','Lemon & mint','Lemon zest brings brightness, mint adds a cool green edge, and bergamot softens the citrus with a floral note.'];return ['0'+(j+1)+' / '+n,notes[0],notes.slice(1).join(' · ')]})].map(([n,h,p])=>'<aside><small>'+n+'</small><h1>'+h+'</h1><p>'+p+'</p></aside>').join('');
@@ -44,7 +44,16 @@ listen.onclick=()=>{
 }
 film.addEventListener('volumechange',showSound)
 showSound()
+let stall
+function guard(){
+ clearTimeout(stall)
+ stall=setTimeout(()=>{if(start===null&&!film.ended){film.pause();reveal()}},8500)
+}
+film.addEventListener('waiting',guard)
+film.addEventListener('playing',()=>clearTimeout(stall))
+film.addEventListener('stalled',()=>{if(film.readyState<3)guard()})
 function begin(){
+ guard()
  play.hidden=true;
  if(i===4&&film.readyState<4&&!film.error){
   const ready=()=>{clearTimeout(limit);film.removeEventListener('canplaythrough',ready);if(start===null)playFilm()};
@@ -54,13 +63,13 @@ function begin(){
  playFilm()
 }
 play.onclick=()=>{if(film.error)film.load();begin()};
-function reveal(){clearTimeout(introTimer);play.hidden=true;if(start===null)start=performance.now()}
+function reveal(){clearTimeout(stall);clearTimeout(introTimer);play.hidden=true;if(start===null)start=performance.now()}
 function replay(){clearTimeout(introTimer);scene.classList.remove('tracking');scrollTo(0,0);start=null;blast=null;clean=false;if(movie){film.currentTime=0;begin()}else reveal()}
 q('#skip').onclick=()=>{film.pause();blast=null;reveal()};q('#replay').onclick=replay;
 if(!movie){film.hidden=true;q('#skip').hidden=true;q('#replay').textContent='↻ Restart'}
 else{
  film.onended=reveal;film.onplaying=()=>{play.hidden=true;if(i===4&&!scene.classList.contains('tracking')){scene.classList.add('tracking');introTimer=setTimeout(()=>{if(start===null)reveal()},5100)}};
- film.onerror=()=>{showPlay()};
+ film.onerror=()=>{film.pause();reveal()};
  if(nature){
   const name=d.n.toLowerCase();
   scene.classList.add('sunset','nature',name);

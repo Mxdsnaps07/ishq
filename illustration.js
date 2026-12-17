@@ -15,7 +15,7 @@ export function illustration(timeline,tint){
  }
  const silver=(x,w)=>grad(x,w,['#4e6070','#f5fcff','#9faebc','#fff','#647182'])
  function box(x,y,w,h,r,color,line){
-  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()
+  c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fillStyle=color;c.fill()
   if(line){c.strokeStyle=line;c.lineWidth=1;c.stroke()}
  }
  function text(str,x,y,size,color=ink,width=100){

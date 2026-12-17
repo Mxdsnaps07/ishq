@@ -431,7 +431,7 @@ function render(){
     await play([['shake',7800,'Shake & spray']]);render()
    },false)
    if(!quiet)soundButton($('controls'))
-   action('Replay packing',async()=>{await play([packaging.at(-1)]);render()},false)
+   action('Replay packing',async()=>{await play([packaging[packaging.length-1]]);render()},false)
   }
   ledger()
   action('Replay',async()=>{view.reset();view.write(name);await play([...preparation(),...blending,...packaging]);render()},false)
@@ -446,12 +446,14 @@ async function run(kind,ms,status,note){
  await view.animate('drop',quiet?1:ms,note)
  busy=false
 }
-try{view=await studio()}catch{
- const {illustration}=await import('./illustration.js?v=61')
+async function startStudio(){
+try{if(navigator.deviceMemory<=2||navigator.connection?.saveData)throw Error('compact');view=await studio()}catch{
+ const {illustration}=await import('./illustration.js?v=71')
  view=illustration(timeline,()=>tints[tint])
 }
 render()
-
+}
+startStudio()
 async function studio(){
  const T=await import('./three.js'),{canvas,r,s,cam,sun,gold,texture,bottle,printLabel}=await import('./flacon.js?v=4')
  const m=bottle(['','', '#f3f6fa'],2)
@@ -680,7 +682,7 @@ async function studio(){
   r.render(s,cam)
  }
  function resize(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;r.setPixelRatio(Math.min(1.8,devicePixelRatio));r.setSize(w,h,false)
+  const w=canvas.clientWidth,h=canvas.clientHeight;r.setPixelRatio(Math.min(innerWidth<800?1.25:1.6,devicePixelRatio));r.setSize(w,h,false)
   cam.top=Math.max(2.54,1.95*h/w);cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();draw()
  }
  new ResizeObserver(resize).observe(canvas);resize();restore(-2)

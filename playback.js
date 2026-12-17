@@ -33,7 +33,7 @@ export function presentation(hero,reduced){
   if(refocus)play.focus({preventScroll:true})
  }
  function start(){
-  if(playing||reduced.matches)return
+  if(playing||reduced.matches||!root.classList.contains("assembly"))return
   delete hero.dataset.filmComplete
   clock.reset();playing=true;armed=paused=false
   time=0;score(ready)
@@ -46,7 +46,7 @@ export function presentation(hero,reduced){
   if(!ready)timeout=setTimeout(()=>finish(false),5000)
  }
  const blocked=()=>document.querySelector('dialog[open],#mast nav.open')||document.hidden
- const canStart=()=>armed&&!playing&&!reduced.matches&&scrollY<=2&&!blocked()&&(window.visualViewport?.scale||1)<=1.01
+ const canStart=()=>root.classList.contains("assembly")&&armed&&!playing&&!reduced.matches&&scrollY<=2&&!blocked()&&(window.visualViewport?.scale||1)<=1.01
  function trigger(e){
   if(e.defaultPrevented||!canStart())return
   if(e.cancelable)e.preventDefault()
