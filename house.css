@@ -70,7 +70,7 @@ body[data-standalone=film] .shopDock{bottom:calc(62px + var(--safe-bottom))}
  .cinema #hero #rail button{font-size:clamp(17px,5vw,24px)}
  .cinema #hero .actions{gap:14px}
  .cinema #hero .actions button,.cinema #hero .actions a{font-size:10px}
- body[data-standalone=film] main section .wordmark,body[data-standalone=film] main section .peacockName{top:15svh}
+ body[data-standalone=film] main section.nature .wordmark,body[data-standalone=film] main section .peacockName{top:15svh}
 }
 @media(max-height:540px) and (orientation:landscape){
  :root{--mast-h:46px}
@@ -146,13 +146,13 @@ body[data-standalone=film] section.peacock video{object-fit:cover;inset:0;width:
  body[data-standalone=film] main section.peacock:not(.ready){background:#c1cbb9}
  body[data-standalone=film] main section.peacock video{height:min(100svh,100vw);margin:auto;mask-image:linear-gradient(transparent,black 11%,black 89%,transparent)}
 }
-body[data-standalone=film] main section .wordmark,
+body[data-standalone=film] main section.nature .wordmark,
 body[data-standalone=film] main section .peacockName{top:max(calc(var(--head) + 22px),14svh)}
 @media(max-width:740px) and (orientation:portrait){
- body[data-standalone=film] main section .wordmark,
+ body[data-standalone=film] main section.nature .wordmark,
  body[data-standalone=film] main section .peacockName{top:max(calc(var(--head) + 52px),15svh)}
 }
 @media(max-height:480px) and (orientation:landscape){
- body[data-standalone=film] main section .wordmark,
+ body[data-standalone=film] main section.nature .wordmark,
  body[data-standalone=film] main section .peacockName{font-size:17svh}
 }
