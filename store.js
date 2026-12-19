@@ -1,6 +1,6 @@
 (()=>{
 const panel=document.createElement('dialog');panel.id='shopPanel';panel.setAttribute('aria-label','ISHQ shop');document.body.append(panel)
-const key='ishq-cart-2',rates={50:399,100:899},money=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const key='ishq-cart-2',rates={50:699,100:899},money=n=>'₹'+n.toLocaleString('en-IN'),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 function read(){try{return JSON.parse(localStorage.getItem(key)||'[]').filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<=15&&x.i!==5&&[50,100].includes(x.size)&&['Silver','Gold','Rose gold'].includes(x.finish)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=20)}catch{return []}}
 let editions=[]
 const titleFor=i=>data[i]?.n||editions.find(x=>x.slot===i)?.name||'Unavailable edition'
