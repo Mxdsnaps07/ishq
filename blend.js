@@ -112,7 +112,7 @@ async function choose(n){
    }
   }else picks[cursor]=n
   sync()
-  await run('drop',quiet?1:600,'Adding '+n[0],n)
+  await run('drop',quiet?1:400,'Adding '+n[0],n)
  }
  let next=cursor+1
  if(next===count&&notes.length<count)next=plan.findIndex((_,k)=>!picks[k])
@@ -179,7 +179,7 @@ function swap(note,layer,item){
    b.onclick=async()=>{
     if(busy)return
     picks[index]=n;sync()
-    await run('drop',600,'Adding '+n[0],n)
+    await run('drop',400,'Adding '+n[0],n)
     go(3)
     document.querySelectorAll('.noteList button')[notes.indexOf(n)]?.focus({preventScroll:true})
    }
@@ -298,12 +298,18 @@ bench.id='bench';bench.hidden=true
 bench.innerHTML=`<div class="serial"></div><h2 aria-live="polite"></h2><div class="motion"></div>
 <div class="values"><div><small id="left"></small><span id="dose"></span></div><div><small id="right"></small><span id="total"></span></div></div>
 <progress aria-label="Current step" max="1"></progress><div class="next"></div>
-<footer><button>Pause</button><button>Replay step</button><button>Skip step</button><button>Skip all</button></footer>
+<footer><button>Pause</button><button>Replay step</button><button>Skip step</button><button>Skip all</button><button type="button" aria-label="Double playback speed">2× speed</button></footer>
 <p class="notice">50 ml visual simulation · Illustrative volumes only. The perfumer confirms the final formula.</p>`
 $('work').append(bench)
 const main=document.querySelector('main'),meter=bench.querySelector('progress')
 let paused=false,skip=false,fast=false,restart=false
-const [pause,repeat,jump,end]=bench.querySelectorAll('button')
+const [pause,repeat,jump,end,speed]=bench.querySelectorAll('footer button')
+let rate=1
+speed.onclick=()=>{
+ rate=rate===1?2:1
+ speed.setAttribute('aria-label',rate===2?'Return to normal speed':'Double playback speed')
+ speed.textContent=rate===2?'1× speed':'2× speed'
+}
 function resume(){paused=false;pause.textContent='Pause'}
 pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume':'Pause'}
 repeat.onclick=()=>{restart=true;resume()}
@@ -323,10 +329,10 @@ function ledger(){
  $('recipe').append(details)
 }
 function preparation(){
- return doses(notes,booster).map(d=>['measure',d.role==='Base'?9000:7000,d.label,d])
+ return doses(notes,booster).map(d=>['measure',d.role==='Base'?3500:2600,d.label,d])
 }
-const blending=[['mix',12000,'Magnetic blending'],['rest',4800,'Rest & clarify'],['transfer',8000,'Filling the bottle']]
-const packaging=[['seal',5800,'Atomiser & silver cap'],['finish',7800,'Shake & spray'],['label',6000,'Your signature'],['turn',5500,'Final inspection'],['pack',10000,'Presentation box']]
+const blending=[['mix',4000,'Magnetic blending'],['rest',1300,'Rest & clarify'],['transfer',3700,'Filling the bottle']]
+const packaging=[['seal',2500,'Atomiser & silver cap'],['finish',4500,'Shake & spray'],['label',3000,'Your signature'],['turn',2700,'Final inspection'],['pack',4300,'Presentation box']]
 async function play(list){
  if(list.some(([k])=>k==='shake'||k==='finish')&&!quiet)enableSound(audible)
  busy=true;fast=quiet;resume()
@@ -347,7 +353,7 @@ async function play(list){
   bench.querySelector('.next').textContent='Next  ·  '+(list[i+1]?.[2]||(d?'Start blender':transfer?'Name your perfume':'Your private edition'))
   const motion=bench.querySelector('.motion')
   await view.animate(kind,ms,d,t=>{
-   if(testing&&!sounded&&t>=.6&&t<.68&&!quiet&&!fast){sounded=true;hiss()}
+   if(testing&&!sounded&&t>=.6&&t<.8&&!quiet&&!skip&&!fast){sounded=true;hiss()}
    if(t<.1)sounded=false
    const q=fraction(t),fill=smooth((t-.4)/.36)
    meter.value=t
@@ -364,7 +370,7 @@ function timeline(ms,frame){
  return new Promise(resolve=>{
   function tick(now){
    if(restart){elapsed=0;restart=false}
-   else if(!paused&&!document.hidden)elapsed+=Math.min(250,now-last)
+   else if(!paused&&!document.hidden)elapsed+=Math.min(250,Math.max(0,now-last))*(bench.hidden?1:rate)
    last=now
    const t=skip||fast||ms<=1?1:Math.min(1,elapsed/ms)
    if(!paused)frame(t)
@@ -428,7 +434,7 @@ function render(){
    if(!quiet)action('Shake & spray',async()=>{
     enableSound(audible)
     if(closed)await view.preview(false)
-    await play([['shake',7800,'Shake & spray']]);render()
+    await play([['shake',4500,'Shake & spray']]);render()
    },false)
    if(!quiet)soundButton($('controls'))
    action('Replay packing',async()=>{await play([packaging[packaging.length-1]]);render()},false)
